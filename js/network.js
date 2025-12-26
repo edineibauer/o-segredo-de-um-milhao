@@ -22,10 +22,10 @@ const Network = {
     },
 
     // Initialize PeerJS
-    async init() {
+    async init(customPeerId = null) {
         return new Promise((resolve, reject) => {
-            // Generate a unique peer ID
-            const peerId = 'mds_' + this.generateId(12);
+            // Use custom peer ID if provided (for host), otherwise generate random one
+            const peerId = customPeerId || ('mds_' + this.generateId(12));
 
             this.peer = new Peer(peerId, {
                 debug: 0, // Set to 2 for debugging
@@ -47,9 +47,14 @@ const Network = {
             this.peer.on('error', (err) => {
                 console.error('Peer error:', err);
                 if (err.type === 'unavailable-id') {
-                    // Try again with a new ID
+                    // Try again with a new ID (only for non-custom IDs)
                     this.peer.destroy();
-                    this.init().then(resolve).catch(reject);
+                    if (customPeerId) {
+                        // For custom peer ID (host), reject - room code already in use
+                        reject(new Error('Room code already in use'));
+                    } else {
+                        this.init().then(resolve).catch(reject);
+                    }
                 } else if (err.type === 'peer-unavailable') {
                     if (this.callbacks.onError) {
                         this.callbacks.onError('roomNotFound');
@@ -89,9 +94,30 @@ const Network = {
     },
 
     // Create a room (become host)
-    async createRoom(playerData) {
+    async createRoom(playerData, retryCount = 0) {
+        const maxRetries = 3;
         this.isHost = true;
         this.roomCode = this.generateId(6);
+
+        // Destroy current peer and reinitialize with room code as peer ID
+        // This ensures guests can find us using the room code
+        if (this.peer) {
+            this.peer.destroy();
+        }
+
+        const hostPeerId = 'mds_' + this.roomCode;
+
+        try {
+            await this.init(hostPeerId);
+        } catch (error) {
+            // If room code is already in use, try again with a new code
+            if (error.message === 'Room code already in use' && retryCount < maxRetries) {
+                console.log('Room code collision, generating new code...');
+                return this.createRoom(playerData, retryCount + 1);
+            }
+            throw error;
+        }
+
         this.myPlayerData = {
             ...playerData,
             id: this.myPeerId,
