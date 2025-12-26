@@ -172,7 +172,7 @@ const App = {
         UI.showLoading(true, I18n.t('connecting'));
 
         try {
-            await Network.init();
+            // createRoom handles its own initialization with room code as peer ID
             const roomCode = await Network.createRoom({ name, avatar });
 
             // Add host as first player

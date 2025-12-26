@@ -22,10 +22,11 @@ const Network = {
     },
 
     // Initialize PeerJS
-    async init() {
+    // roomCode parameter is optional - if provided, uses it as peer ID (for host)
+    async init(roomCode = null) {
         return new Promise((resolve, reject) => {
-            // Generate a unique peer ID
-            const peerId = 'mds_' + this.generateId(12);
+            // If roomCode provided (host), use it as peer ID. Otherwise generate random ID (guest)
+            const peerId = roomCode ? 'mds_' + roomCode : 'mds_' + this.generateId(12);
 
             this.peer = new Peer(peerId, {
                 debug: 0, // Set to 2 for debugging
@@ -89,9 +90,21 @@ const Network = {
     },
 
     // Create a room (become host)
+    // This will reinitialize the peer with the room code as the peer ID
     async createRoom(playerData) {
         this.isHost = true;
         this.roomCode = this.generateId(6);
+
+        // Destroy existing peer if any and reinitialize with room code as peer ID
+        if (this.peer) {
+            this.peer.destroy();
+            this.peer = null;
+            this.myPeerId = null;
+        }
+
+        // Initialize with room code so guests can find us
+        await this.init(this.roomCode);
+
         this.myPlayerData = {
             ...playerData,
             id: this.myPeerId,
