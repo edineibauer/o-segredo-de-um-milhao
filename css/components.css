@@ -1,0 +1,745 @@
+/* ===== Game Phase Components ===== */
+
+/* Role Card */
+.role-card {
+    background: var(--bg-card);
+    border: 3px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.role-card.millionaire {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+    box-shadow: var(--shadow-gold);
+}
+
+.role-card.hunter {
+    border-color: var(--secondary-color);
+}
+
+.role-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.role-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.role-card.millionaire .role-title {
+    color: var(--primary-color);
+}
+
+.role-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ===== Mission Card ===== */
+
+.mission-card {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.05));
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin: 1rem 0;
+}
+
+.mission-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.mission-header .icon {
+    font-size: 1.5rem;
+}
+
+.mission-header h4 {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.mission-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.mission-reward {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--success-color);
+    font-size: 0.9rem;
+}
+
+.mission-status {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.mission-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.mission-progress .progress-bar {
+    flex: 1;
+}
+
+.mission-progress span {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+/* ===== Power Cards ===== */
+
+.power-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.power-card:hover:not(.disabled) {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.power-card.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.power-card.used {
+    opacity: 0.5;
+    background: var(--bg-darker);
+}
+
+.power-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.power-icon {
+    font-size: 1.5rem;
+}
+
+.power-name {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.power-description {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.power-uses {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ===== Voting Section ===== */
+
+.voting-section {
+    padding: 1rem 0;
+}
+
+.voting-title {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.voting-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.vote-option {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.vote-option:hover:not(.disabled) {
+    border-color: var(--secondary-color);
+    background: var(--bg-card-hover);
+}
+
+.vote-option.selected {
+    border-color: var(--primary-color);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.vote-option.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.vote-option.eliminated {
+    opacity: 0.3;
+    text-decoration: line-through;
+}
+
+.vote-option .avatar {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.vote-option .name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.vote-option .vote-count {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+/* ===== Results Display ===== */
+
+.results-section {
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.vote-results {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.vote-result-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--bg-card);
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--border-color);
+}
+
+.vote-result-item.eliminated {
+    border-color: var(--danger-color);
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.vote-result-item.millionaire-revealed {
+    border-color: var(--primary-color);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.vote-result-item .avatar {
+    font-size: 1.5rem;
+}
+
+.vote-result-item .info {
+    flex: 1;
+    text-align: left;
+}
+
+.vote-result-item .name {
+    font-weight: 600;
+}
+
+.vote-result-item .votes {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.vote-result-item .status {
+    font-size: 1.5rem;
+}
+
+/* ===== Mini-game Components ===== */
+
+.minigame-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.minigame-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.minigame-instructions {
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* Memory Game */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.memory-card.flipped {
+    background: var(--bg-card-hover);
+    border-color: var(--primary-color);
+}
+
+.memory-card.matched {
+    background: rgba(46, 204, 113, 0.2);
+    border-color: var(--success-color);
+}
+
+/* Quick Tap Game */
+.tap-area {
+    width: 200px;
+    height: 200px;
+    background: var(--bg-card);
+    border: 3px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tap-area.active {
+    background: var(--primary-color);
+    border-color: var(--primary-dark);
+    transform: scale(1.1);
+}
+
+.tap-counter {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 1rem;
+}
+
+/* Word Game */
+.word-display {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.word-input {
+    text-align: center;
+    font-size: 1.25rem;
+    max-width: 200px;
+}
+
+/* Reaction Game */
+.reaction-display {
+    width: 150px;
+    height: 150px;
+    background: var(--danger-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.reaction-display.ready {
+    background: var(--success-color);
+}
+
+.reaction-time {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 1rem;
+}
+
+/* ===== Trophy Room ===== */
+
+.trophy-room {
+    text-align: center;
+}
+
+.clue-card {
+    background: linear-gradient(135deg, rgba(74, 144, 217, 0.15), rgba(74, 144, 217, 0.05));
+    border: 2px solid var(--secondary-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin: 1rem 0;
+}
+
+.clue-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.clue-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.clue-type {
+    display: inline-block;
+    background: var(--secondary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* ===== Scoreboard ===== */
+
+.scoreboard {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+.scoreboard-header {
+    background: var(--bg-darker);
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.scoreboard-row {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.scoreboard-row:last-child {
+    border-bottom: none;
+}
+
+.scoreboard-row.me {
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.scoreboard-row.eliminated {
+    opacity: 0.5;
+}
+
+.scoreboard-rank {
+    width: 30px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.scoreboard-rank.top-1 { color: var(--primary-color); }
+.scoreboard-rank.top-2 { color: #c0c0c0; }
+.scoreboard-rank.top-3 { color: #cd7f32; }
+
+.scoreboard-player {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.scoreboard-avatar {
+    font-size: 1.25rem;
+}
+
+.scoreboard-name {
+    font-weight: 500;
+}
+
+.scoreboard-score {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* ===== Waiting Screen ===== */
+
+.waiting-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.waiting-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: pulse 2s ease infinite;
+}
+
+.waiting-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.waiting-players {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.waiting-player-chip {
+    background: var(--bg-card);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    border: 2px solid var(--border-color);
+}
+
+.waiting-player-chip.ready {
+    border-color: var(--success-color);
+    background: rgba(46, 204, 113, 0.1);
+}
+
+/* ===== Final Results ===== */
+
+.winner-display {
+    text-align: center;
+    padding: 2rem;
+}
+
+.winner-avatar {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.winner-avatar::before {
+    content: '👑';
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5rem;
+    animation: bounce 1s ease infinite;
+}
+
+.winner-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.winner-score {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+}
+
+.final-rankings {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* ===== Chat/Discussion ===== */
+
+.discussion-section {
+    padding: 1rem 0;
+}
+
+.discussion-timer {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.discussion-timer .time {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.discussion-prompt {
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.discussion-prompt p {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* ===== Action Buttons ===== */
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.action-buttons.horizontal {
+    flex-direction: row;
+}
+
+.action-buttons.horizontal .btn {
+    flex: 1;
+}
+
+/* ===== Badges ===== */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-gold {
+    background: var(--primary-color);
+    color: #000;
+}
+
+.badge-blue {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.badge-green {
+    background: var(--success-color);
+    color: white;
+}
+
+.badge-red {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* ===== Chips ===== */
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.875rem;
+}
+
+.chip-icon {
+    font-size: 1rem;
+}
+
+/* ===== Dividers ===== */
+
+.divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 1rem 0;
+}
+
+.divider-text {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.divider-text::before,
+.divider-text::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+/* ===== Phase Indicator ===== */
+
+.phase-steps {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.phase-step {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border-color);
+    transition: all var(--transition-fast);
+}
+
+.phase-step.active {
+    background: var(--primary-color);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.phase-step.completed {
+    background: var(--success-color);
+}
